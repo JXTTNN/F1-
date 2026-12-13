@@ -140,7 +140,10 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          python scripts/train_real_lap_model.py --min-per-track 20 2>&1 | tee train_real.log
+          # --objective rank 必须显式给：本工作流会用产物覆盖仓库里的
+          # real_lap_calibration.json，漏了这个参数就会把线上模型从
+          # 「成对排序目标」悄悄改回岭回归（两种口径的配对准确率差 3~4pp）。
+          python scripts/train_real_lap_model.py --min-per-track 20 --objective rank 2>&1 | tee train_real.log
 
       # 零泄漏验收：K 折的配对可能跨折，折间的标准化偏移会给指标带进水分。
       # 留一赛道（该站完全不参与训练）与跨年迁移是唯一能证明「模型学到的是
