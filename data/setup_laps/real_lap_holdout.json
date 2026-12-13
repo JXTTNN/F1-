@@ -1,6 +1,6 @@
 {
   "schema": "f1opt-real-lap-holdout/1",
-  "created": "2026-12-13T20:28:20",
+  "created": "2026-12-13T12:33:29",
   "source": "f1laps_setups.jsonl",
   "objective": "rank",
   "ridge_lambda": 1.0,
