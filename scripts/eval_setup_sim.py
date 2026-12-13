@@ -162,7 +162,7 @@ def evaluate(model_path: Path, seed: int = 20261102) -> dict[str, Any]:
         p_loc: list[float] = []
         for sn in fresh_local:
             truth = simulate_lap_delta_ms(track, sn)
-            pred = model.predict_delta_s(tid, sn)
+            pred = model.sim_delta_s(tid, sn)
             if pred is None:
                 continue
             t_loc.append(truth)
@@ -172,7 +172,7 @@ def evaluate(model_path: Path, seed: int = 20261102) -> dict[str, Any]:
         p_wide: list[float] = []
         for sn in fresh_wide:
             truth = simulate_lap_delta_ms(track, sn)
-            pred = model.predict_delta_s(tid, sn)
+            pred = model.sim_delta_s(tid, sn)
             if pred is None:
                 continue
             t_wide.append(truth)
@@ -196,7 +196,12 @@ def evaluate(model_path: Path, seed: int = 20261102) -> dict[str, Any]:
                         pair_ok_30 += 1
 
         # ---- 方向一致性：优化器能否朝正确方向移动 ------------------------ #
-        base_pred = model.predict_delta_s(tid, optimum)
+        # 上面三处用 ``sim_delta_s``（纯仿真差分）而不是 ``predict_delta_s``：
+        # 后者含**真实圈速校准层**，而校准层是刻意让预测偏离仿真器去贴近真实
+        # 圈速的 —— 拿它量「对仿真器的保真度」，等于用学生自己改过的答案对标准
+        # 答案，必然判错。v1.6.16 引入校准层后本门禁一度把 80ms 误报成 990ms，
+        # 就是这一处没同步。真正要验的是「网络本身学没学会仿真器」。
+        base_pred = model.sim_delta_s(tid, optimum)
         for spec in specs:
             for direction in (+1, -1):
                 cand = _neighbor_norm(spec.name, optimum[spec.name], direction)
@@ -207,7 +212,7 @@ def evaluate(model_path: Path, seed: int = 20261102) -> dict[str, Any]:
                 d_true = simulate_lap_delta_ms(track, cand_delta) - opt_ms
                 if abs(d_true) < DIR_MIN_MS:
                     continue
-                pred = model.predict_delta_s(tid, cand_delta)
+                pred = model.sim_delta_s(tid, cand_delta)
                 if pred is None or base_pred is None:
                     continue
                 d_pred = (pred - base_pred) * 1000.0

@@ -1,6 +1,6 @@
 {
   "name": "f1_2026_train_clean",
-  "built_at": "2026-11-25T03:43:20.057364+00:00",
+  "built_at": "2026-12-13T07:38:03.557360+00:00",
   "filter": {
     "lap_gt": 1,
     "track_status": "1 only",
@@ -10,24 +10,25 @@
     "fastf1_generated": "excluded"
   },
   "counts": {
-    "timed_rows": 24612,
-    "dirty_rows": 5153,
-    "clean_laps": 19459,
-    "clean_corner_rows": 314891,
+    "timed_rows": 26909,
+    "dirty_rows": 5464,
+    "clean_laps": 21445,
+    "clean_corner_rows": 346667,
     "dropped_zero_speed_corners": 34,
     "setups_2026": 899,
-    "tracks": 21,
-    "dry_laps": 18953,
+    "tracks": 23,
+    "dry_laps": 20939,
     "wet_laps": 506
   },
   "tyre_class": {
-    "medium": 6208,
-    "hard": 7341,
-    "soft": 5345,
+    "medium": 6925,
+    "soft": 5943,
+    "hard": 8012,
     "inter": 506,
     "unknown": 59
   },
   "per_track_laps": {
+    "yas_marina": 977,
     "melbourne": 829,
     "spielberg": 1142,
     "baku": 700,
@@ -45,6 +46,7 @@
     "mexico_city": 1057,
     "miami": 783,
     "monaco": 1136,
+    "lusail": 1009,
     "singapore": 1036,
     "madrid": 955,
     "sao_paulo": 1235,
@@ -58,6 +60,7 @@
       "barcelona",
       "hungaroring",
       "las_vegas",
+      "lusail",
       "mexico_city",
       "miami",
       "monaco",
@@ -67,6 +70,7 @@
       "shanghai",
       "silverstone",
       "spielberg",
+      "yas_marina",
       "zandvoort"
     ],
     "val": [
@@ -87,19 +91,19 @@
   },
   "files": {
     "laps_clean.jsonl": {
-      "rows": 19459,
-      "bytes": 9182961,
-      "sha256": "67bdb2d91efc9b8102565cb7a2590e94fd8bb4affc4d4566da4a0926bb1f3eb7"
+      "rows": 21445,
+      "bytes": 10119534,
+      "sha256": "583eca289a14e5dada3c27d36ddb6e7d8cb68648ac486f7a010e90b5cc7467a4"
     },
     "corner_samples_clean.jsonl.gz": {
-      "rows": 314891,
-      "bytes": 14691254,
-      "sha256": "aa0278ee33a74ceec1522c6caf0b2b00c05adf322961c5a9cca9f6117cb5bcc2"
+      "rows": 346667,
+      "bytes": 16202595,
+      "sha256": "b1d1cec16859340543df2ccf450f3337646f8b951fa9c0bb1f90f27e630fc3f5"
     },
     "setups_f1_26.jsonl": {
       "rows": 899,
-      "bytes": 927619,
-      "sha256": "da848cfe7900ca9c4bb16b49e4e595e3947e867c58be9768353c3a4b9959f083"
+      "bytes": 928518,
+      "sha256": "53f36f50986a24e058834bcd95f47e0cfdeaeb151bcb9a4b37984b1ec62a2f05"
     }
   }
 }

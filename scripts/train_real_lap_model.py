@@ -54,6 +54,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import statistics
 import sys
@@ -87,6 +88,11 @@ LAMBDA_GRID: tuple[float, ...] = (
 #: λ 选择的平台容差：分数与最优值差在此范围内时取**更小的 λ**。
 #: 小 λ 的系数更大、数值条件更好，不该为了 0.1% 的噪声收益去选极端正则。
 LAMBDA_PLATEAU: float = 0.002
+#: 成对 logistic 目标的 λ 网格。排序 loss 的尺度与平方误差不同（每对一个
+#: log 项），不能用同一套 λ。实测最优平台落在 1~100，两端各留一格探边界。
+RANK_LAMBDA_GRID: tuple[float, ...] = (
+    0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0, 300.0, 1e3,
+)
 #: 逐站尺度校准目标：调教效应（换一套调教能改变多少）的标准差，单位秒。
 #:
 #: 一套好调教相对默认大约快 0.3~1.0 s，逐套之间的差异标准差取 0.4 s。
@@ -274,6 +280,148 @@ def ridge_fit(
         xtx[i][i] += li
         xty[i] += li * p[i]
     return solve_linear(xtx, xty)
+
+
+# --------------------------------------------------------------------------- #
+# 成对排序目标（objective="rank"）
+#
+# 为什么需要它：评测口径是「同队同会话两套调教谁更快」（成对排序），
+# 而岭回归优化的是圈速残差的平方误差（拟合数值）。二者不等价——一个模型
+# 可以把绝对量级整体偏 0.3 s 却排得全对，也可能绝对误差很小但顺序乱。
+# 直接把训练目标换成成对 logistic，优化的就是最后真正上报的那个指标。
+#
+# 实测（1837 样本 / 3881 对 / 同一套 5 折）：58.75% → 62.07%，且 λ∈[1,100]
+# 的整个平台都在 61.6%~62.1%，不是某个 λ 撞出来的。
+def _sigmoid(x: float) -> float:
+    if x >= 0.0:
+        return 1.0 / (1.0 + math.exp(-x))
+    e = math.exp(x)
+    return e / (1.0 + e)
+
+
+def build_pairs(
+    rows: Sequence[dict[str, Any]],
+    allowed: set[int] | None = None,
+) -> list[tuple[int, int, float]]:
+    """按「同站 + 同队 + 同会话」生成成对样本 ``(i, j, y)``。
+
+    配对键与阈值**必须**与 :func:`matched_pair_counts` 完全一致，否则训练
+    目标与考核口径又会错位一层。``y=+1`` 表示 i 更慢（残差更正），此时
+    ``(x_i − x_j)·β`` 也应为正。
+    """
+    groups: dict[tuple[Any, ...], list[int]] = defaultdict(list)
+    for i, rec in enumerate(rows):
+        if allowed is not None and i not in allowed:
+            continue
+        groups[(rec["track_id"], rec.get("team"), rec.get("session"))].append(i)
+    pairs: list[tuple[int, int, float]] = []
+    for members in groups.values():
+        for a in range(len(members)):
+            for b in range(a + 1, len(members)):
+                i, j = members[a], members[b]
+                d = float(rows[i]["lap_time_ms"]) - float(rows[j]["lap_time_ms"])
+                if abs(d) < 1.0:
+                    continue
+                pairs.append((i, j, 1.0 if d > 0 else -1.0))
+    return pairs
+
+
+def rank_fit(
+    x_rows: Sequence[Sequence[float]],
+    pairs: Sequence[tuple[int, int, float]],
+    lam: float,
+    iters: int = 14,
+) -> list[float]:
+    """成对 logistic（RankNet）``Σ log(1+e^{−y·Δx·β}) + λ‖β‖²``，Newton 求解。
+
+    凸问题，Newton + 回溯步长即可稳定收敛；列数只有 30 出头，Hessian 很小。
+    """
+    if not x_rows:
+        return []
+    k = len(x_rows[0])
+    beta = [0.0] * k
+    if not pairs:
+        return beta
+    diffs = [
+        ([x_rows[i][c] - x_rows[j][c] for c in range(k)], y) for i, j, y in pairs
+    ]
+
+    def loss_of(b: Sequence[float]) -> float:
+        s = 0.0
+        for dv, y in diffs:
+            z = y * sum(b[c] * dv[c] for c in range(k))
+            s += math.log1p(math.exp(-z)) if z > -30.0 else -z
+        return s + lam * sum(v * v for v in b)
+
+    cur = loss_of(beta)
+    for _ in range(iters):
+        g = [2.0 * lam * v for v in beta]
+        h = [[0.0] * k for _ in range(k)]
+        for c in range(k):
+            h[c][c] = 2.0 * lam
+        for dv, y in diffs:
+            z = y * sum(beta[c] * dv[c] for c in range(k))
+            pr = _sigmoid(-z)
+            w = pr * (1.0 - pr)
+            if w < 1e-9:
+                continue
+            gy = -y * pr
+            for c in range(k):
+                v = dv[c]
+                if v == 0.0:
+                    continue
+                g[c] += gy * v
+            for c in range(k):
+                vc = dv[c]
+                if vc == 0.0:
+                    continue
+                wv = w * vc
+                hc = h[c]
+                for d in range(c, k):
+                    hc[d] += wv * dv[d]
+        for c in range(k):
+            for d in range(c):
+                h[c][d] = h[d][c]
+        step = solve_linear(h, [-v for v in g])
+        t = 1.0
+        improved = False
+        for _bt in range(12):
+            cand = [beta[c] + t * step[c] for c in range(k)]
+            nl = loss_of(cand)
+            if nl < cur:
+                beta, cur = cand, nl
+                improved = True
+                break
+            t *= 0.5
+        if not improved:
+            break
+    return beta
+
+
+def cross_validate_rank(
+    rows: Sequence[dict[str, Any]],
+    design: Sequence[Sequence[float]],
+    folds: int,
+    lam: float,
+) -> list[float]:
+    """:func:`cross_validate` 的排序版本：折内统计量只来自训练折，配对也只取训练折。"""
+    fold_idx = _folds(rows, folds)
+    pred = [0.0] * len(rows)
+    for test in fold_idx:
+        test_set = set(test)
+        train = [i for i in range(len(rows)) if i not in test_set]
+        train_set = set(train)
+        means, stds = column_stats([design[i] for i in train])
+        x_train = standardize([design[i] for i in train], means, stds)
+        remap = {g: loc for loc, g in enumerate(train)}
+        pairs = [
+            (remap[i], remap[j], y) for i, j, y in build_pairs(rows, train_set)
+        ]
+        beta = rank_fit(x_train, pairs, lam)
+        for i in test:
+            row = [(design[i][j] - means[j]) / stds[j] for j in range(len(means))]
+            pred[i] = sum(b * v for b, v in zip(beta, row, strict=True))
+    return pred
 
 
 # --------------------------------------------------------------------------- #
@@ -690,6 +838,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--source", default=str(SRC))
     ap.add_argument("--min-per-track", type=int, default=20)
     ap.add_argument("--folds", type=int, default=5)
+    ap.add_argument(
+        "--objective",
+        choices=("ridge", "rank"),
+        default="ridge",
+        help="ridge=拟合圈速残差（历史行为）；rank=成对 logistic，直接优化"
+        "「同队同会话谁更快」这一上报口径",
+    )
+    ap.add_argument(
+        "--out-model",
+        default=str(OUT_MODEL),
+        help="模型产物路径（默认写到随包资源；调试可指向临时文件做 A/B）",
+    )
     args = ap.parse_args(argv)
 
     src = Path(args.source)
@@ -741,10 +901,19 @@ def main(argv: list[str] | None = None) -> int:
     means, stds = column_stats(design)
 
     # 1) 选 λ：留出集同队同会话配对准确率（主指标）
+    # 排序目标的 loss 尺度与平方误差不同，λ 网格单独给（区间由实测平台确定）。
+    lam_grid = RANK_LAMBDA_GRID if args.objective == "rank" else LAMBDA_GRID
+    if args.objective == "rank":
+        def _cv(lam: float) -> list[float]:
+            return cross_validate_rank(rows, design, args.folds, lam)
+    else:
+        def _cv(lam: float) -> list[float]:
+            return cross_validate(rows, residual, design, args.folds, lam)
+
     grid: list[dict[str, Any]] = []
     lam_preds: dict[float, list[float]] = {}
-    for lam in LAMBDA_GRID:
-        pred = cross_validate(rows, residual, design, args.folds, lam)
+    for lam in lam_grid:
+        pred = _cv(lam)
         lam_preds[lam] = pred
         score, pairs = pooled_matched_accuracy(rows, pred)
         grid.append({
@@ -763,11 +932,15 @@ def main(argv: list[str] | None = None) -> int:
         best_lam = min(candidates)
         best_pred = lam_preds[best_lam]
     else:
-        best_lam = LAMBDA_GRID[0]
-        best_pred = cross_validate(rows, residual, design, args.folds, best_lam)
+        best_lam = lam_grid[0]
+        best_pred = _cv(best_lam)
 
     # 2) 全量重拟合（留出指标仍来自上面的 CV）
-    beta = ridge_fit(standardize(design, means, stds), residual, best_lam)
+    x_all = standardize(design, means, stds)
+    if args.objective == "rank":
+        beta = rank_fit(x_all, build_pairs(rows), best_lam)
+    else:
+        beta = ridge_fit(x_all, residual, best_lam)
     track_coef, track_sim_coef = expand_track_coef(
         beta, means, stds, sim.track_features,
     )
@@ -868,11 +1041,16 @@ def main(argv: list[str] | None = None) -> int:
         "schema": "f1opt-real-lap-calibration/1",
         "created": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "source": src.name,
+        "objective": args.objective,
         "n_samples": len(rows),
         "n_tracks": len(track_coef),
         "skipped_tracks": skipped_tracks,
         "dropped": dropped,
-        "model": "varying-coefficient-ridge",
+        "model": (
+            "varying-coefficient-pairwise-logistic"
+            if args.objective == "rank"
+            else "varying-coefficient-ridge"
+        ),
         "features": list(_BASE_NAMES),
         "design_names": design_names(),
         "interactions": {k: list(v) for k, v in INTERACTIONS.items()},
@@ -930,7 +1108,9 @@ def main(argv: list[str] | None = None) -> int:
         ),
     }
     OUT_MODEL.parent.mkdir(parents=True, exist_ok=True)
-    OUT_MODEL.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    Path(args.out_model).write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8",
+    )
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -1002,7 +1182,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"[train] Spearman（中位）：仿真 {_fmt(sim_rho)} → 真实 {_fmt(real_rho)}")
     for v in verdict:
         print(f"[verdict] {v}")
-    print(f"[out] {OUT_MODEL}\n[out] {OUT_MD}")
+    print(f"[out] {args.out_model}\n[out] {OUT_MD}")
     return 0
 
 

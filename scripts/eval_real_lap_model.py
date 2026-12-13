@@ -81,11 +81,17 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     lam = 30000.0
+    # 训练目标跟着模型产物走：排序模型必须用同一个目标复拟合，否则这份
+    # 留出报告描述的是另一个模型（旧版只认 ridge_lambda，会把两者混淆）。
+    objective = "ridge"
     if MODEL.exists():
         try:
-            lam = float(json.loads(MODEL.read_text(encoding="utf-8"))["ridge_lambda"])
+            meta = json.loads(MODEL.read_text(encoding="utf-8"))
+            lam = float(meta["ridge_lambda"])
+            objective = str(meta.get("objective") or "ridge")
         except (KeyError, TypeError, ValueError, json.JSONDecodeError):
             pass
+    print(f"[holdout] 目标={objective} λ={lam:g}")
 
     def prep(recs: list[dict[str, Any]]):
         rows = [r for r in recs if sim.covers(r["track_id"])]
@@ -106,7 +112,11 @@ def main(argv: list[str] | None = None) -> int:
 
     def fit(rows, residual, design):
         means, stds = tr.column_stats(design)
-        beta = tr.ridge_fit(tr.standardize(design, means, stds), residual, lam)
+        x = tr.standardize(design, means, stds)
+        if objective == "rank":
+            beta = tr.rank_fit(x, tr.build_pairs(rows), lam)
+        else:
+            beta = tr.ridge_fit(x, residual, lam)
         return tr.expand_track_coef(beta, means, stds, sim.track_features)
 
     def predict(rows, design, coef, simc):
@@ -218,13 +228,18 @@ def main(argv: list[str] | None = None) -> int:
         )
 
     # ---- 自训自测上限（同集 K 折，作为对照）----
-    cv_pred = tr.cross_validate(full_rows, full_res, full_design, 5, lam)
+    cv_pred = (
+        tr.cross_validate_rank(full_rows, full_design, 5, lam)
+        if objective == "rank"
+        else tr.cross_validate(full_rows, full_res, full_design, 5, lam)
+    )
     cv_res = score(full_rows, cv_pred, full_sim)
 
     payload = {
         "schema": "f1opt-real-lap-holdout/1",
         "created": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "source": Path(args.source).name,
+        "objective": objective,
         "ridge_lambda": lam,
         "n_samples": len(full_rows),
         "n_tracks": len(by_track),

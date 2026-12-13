@@ -1,9 +1,9 @@
 {
  "schema": "f1opt-setup-sim-eval/1",
  "model": "setup_sim_nn.json",
- "evaluated_at": "2026-11-04T01:04:01",
+ "evaluated_at": "2026-12-13T20:14:13",
  "seed": 20261102,
- "n_tracks": 19,
+ "n_tracks": 23,
  "model_tracks": 24,
  "skipped_tracks": [],
  "labels": {
@@ -12,147 +12,171 @@
   "note": "以下指标衡量对物理仿真器的保真度，不构成真实跑圈验证"
  },
  "metrics": {
-  "fresh_local_mae_ms": 61.94,
-  "fresh_wide_mae_ms": 112.68,
-  "pairwise_acc": 0.8052,
-  "pairwise_acc_30_100ms": 0.8559,
-  "n_pairs": 1181,
-  "n_pairs_30_100ms": 916,
+  "fresh_local_mae_ms": 66.4,
+  "fresh_wide_mae_ms": 143.23,
+  "pairwise_acc": 0.7936,
+  "pairwise_acc_30_100ms": 0.8386,
+  "n_pairs": 1502,
+  "n_pairs_30_100ms": 1140,
   "direction_agreement": 1.0,
-  "n_direction_checks": 425,
+  "n_direction_checks": 513,
   "zero_bias_ms": 0.0,
-  "raw_zero_bias_ms": 38.55,
-  "train_val_mae_ms": 76.933,
-  "train_val_mae_ms_local": 54.278,
+  "raw_zero_bias_ms": 54.71,
+  "train_val_mae_ms": 90.63,
+  "train_val_mae_ms_local": 49.82,
   "model_tracks": 24,
-  "model_samples": 9600
+  "model_samples": 14400
  },
  "per_track": {
   "austin": {
-   "optimum_delta_ms": -3653.21,
+   "optimum_delta_ms": -3626.43,
    "n_local": 50,
-   "fresh_local_mae_ms": 71.28,
-   "fresh_wide_mae_ms": 104.98
+   "fresh_local_mae_ms": 70.78,
+   "fresh_wide_mae_ms": 137.51
   },
   "baku": {
-   "optimum_delta_ms": -3950.97,
+   "optimum_delta_ms": -3865.93,
    "n_local": 50,
-   "fresh_local_mae_ms": 63.51,
-   "fresh_wide_mae_ms": 111.32
+   "fresh_local_mae_ms": 90.55,
+   "fresh_wide_mae_ms": 224.78
   },
   "barcelona": {
-   "optimum_delta_ms": -2850.38,
+   "optimum_delta_ms": -2827.74,
    "n_local": 50,
-   "fresh_local_mae_ms": 43.06,
-   "fresh_wide_mae_ms": 109.9
+   "fresh_local_mae_ms": 45.87,
+   "fresh_wide_mae_ms": 115.03
   },
   "hungaroring": {
-   "optimum_delta_ms": -2829.01,
+   "optimum_delta_ms": -2706.42,
    "n_local": 50,
-   "fresh_local_mae_ms": 31.1,
-   "fresh_wide_mae_ms": 108.09
+   "fresh_local_mae_ms": 81.77,
+   "fresh_wide_mae_ms": 118.31
+  },
+  "las_vegas": {
+   "optimum_delta_ms": -3889.9,
+   "n_local": 50,
+   "fresh_local_mae_ms": 56.67,
+   "fresh_wide_mae_ms": 181.04
+  },
+  "lusail": {
+   "optimum_delta_ms": -3603.97,
+   "n_local": 50,
+   "fresh_local_mae_ms": 53.19,
+   "fresh_wide_mae_ms": 185.67
   },
   "madrid": {
-   "optimum_delta_ms": -3770.95,
+   "optimum_delta_ms": -3702.69,
    "n_local": 50,
-   "fresh_local_mae_ms": 52.9,
-   "fresh_wide_mae_ms": 111.4
+   "fresh_local_mae_ms": 96.22,
+   "fresh_wide_mae_ms": 144.51
   },
   "melbourne": {
-   "optimum_delta_ms": -3319.58,
+   "optimum_delta_ms": -3225.93,
    "n_local": 50,
-   "fresh_local_mae_ms": 96.04,
-   "fresh_wide_mae_ms": 119.01
+   "fresh_local_mae_ms": 51.19,
+   "fresh_wide_mae_ms": 166.32
   },
   "mexico_city": {
-   "optimum_delta_ms": -2964.26,
+   "optimum_delta_ms": -2915.71,
    "n_local": 50,
-   "fresh_local_mae_ms": 33.61,
-   "fresh_wide_mae_ms": 58.15
+   "fresh_local_mae_ms": 68.73,
+   "fresh_wide_mae_ms": 138.77
   },
   "miami": {
-   "optimum_delta_ms": -3382.86,
+   "optimum_delta_ms": -3368.78,
    "n_local": 50,
-   "fresh_local_mae_ms": 60.93,
-   "fresh_wide_mae_ms": 89.0
+   "fresh_local_mae_ms": 87.55,
+   "fresh_wide_mae_ms": 132.6
   },
   "monaco": {
-   "optimum_delta_ms": -2512.39,
+   "optimum_delta_ms": -2413.09,
    "n_local": 50,
-   "fresh_local_mae_ms": 56.01,
-   "fresh_wide_mae_ms": 103.92
+   "fresh_local_mae_ms": 37.54,
+   "fresh_wide_mae_ms": 83.08
   },
   "montreal": {
-   "optimum_delta_ms": -2755.53,
+   "optimum_delta_ms": -2707.49,
    "n_local": 50,
-   "fresh_local_mae_ms": 70.52,
-   "fresh_wide_mae_ms": 104.05
+   "fresh_local_mae_ms": 73.36,
+   "fresh_wide_mae_ms": 116.43
   },
   "monza": {
-   "optimum_delta_ms": -2977.67,
+   "optimum_delta_ms": -2938.12,
    "n_local": 50,
-   "fresh_local_mae_ms": 59.7,
-   "fresh_wide_mae_ms": 116.83
+   "fresh_local_mae_ms": 67.26,
+   "fresh_wide_mae_ms": 112.47
   },
   "sakhir": {
-   "optimum_delta_ms": -3560.14,
+   "optimum_delta_ms": -3509.38,
    "n_local": 50,
-   "fresh_local_mae_ms": 50.52,
-   "fresh_wide_mae_ms": 106.55
+   "fresh_local_mae_ms": 89.22,
+   "fresh_wide_mae_ms": 109.25
+  },
+  "sao_paulo": {
+   "optimum_delta_ms": -2826.2,
+   "n_local": 50,
+   "fresh_local_mae_ms": 39.06,
+   "fresh_wide_mae_ms": 140.66
   },
   "shanghai": {
-   "optimum_delta_ms": -3439.3,
+   "optimum_delta_ms": -3358.37,
    "n_local": 50,
-   "fresh_local_mae_ms": 50.71,
-   "fresh_wide_mae_ms": 135.78
+   "fresh_local_mae_ms": 53.58,
+   "fresh_wide_mae_ms": 153.82
   },
   "silverstone": {
-   "optimum_delta_ms": -3404.35,
+   "optimum_delta_ms": -3424.54,
    "n_local": 50,
-   "fresh_local_mae_ms": 112.3,
-   "fresh_wide_mae_ms": 103.59
+   "fresh_local_mae_ms": 66.4,
+   "fresh_wide_mae_ms": 131.22
   },
   "singapore": {
-   "optimum_delta_ms": -3210.45,
+   "optimum_delta_ms": -3083.1,
    "n_local": 50,
-   "fresh_local_mae_ms": 45.73,
-   "fresh_wide_mae_ms": 125.11
+   "fresh_local_mae_ms": 70.11,
+   "fresh_wide_mae_ms": 148.45
   },
   "spa": {
-   "optimum_delta_ms": -4396.57,
+   "optimum_delta_ms": -4399.2,
    "n_local": 50,
-   "fresh_local_mae_ms": 49.84,
-   "fresh_wide_mae_ms": 191.04
+   "fresh_local_mae_ms": 119.51,
+   "fresh_wide_mae_ms": 251.79
   },
   "spielberg": {
-   "optimum_delta_ms": -3034.33,
+   "optimum_delta_ms": -2963.81,
    "n_local": 50,
-   "fresh_local_mae_ms": 76.96,
-   "fresh_wide_mae_ms": 121.24
+   "fresh_local_mae_ms": 57.9,
+   "fresh_wide_mae_ms": 164.74
   },
   "suzuka": {
-   "optimum_delta_ms": -3628.28,
+   "optimum_delta_ms": -3559.15,
    "n_local": 50,
-   "fresh_local_mae_ms": 59.73,
-   "fresh_wide_mae_ms": 109.18
+   "fresh_local_mae_ms": 37.21,
+   "fresh_wide_mae_ms": 117.55
+  },
+  "yas_marina": {
+   "optimum_delta_ms": -3118.5,
+   "n_local": 50,
+   "fresh_local_mae_ms": 49.82,
+   "fresh_wide_mae_ms": 139.87
   },
   "zandvoort": {
-   "optimum_delta_ms": -2913.16,
+   "optimum_delta_ms": -2852.4,
    "n_local": 50,
-   "fresh_local_mae_ms": 92.37,
-   "fresh_wide_mae_ms": 111.87
+   "fresh_local_mae_ms": 63.81,
+   "fresh_wide_mae_ms": 80.42
   }
  },
  "gate": {
   "passed": true,
   "checks": {
    "fresh_local_mae_ms": {
-    "value": 61.94,
+    "value": 66.4,
     "threshold": "<=120.0",
     "ok": true
    },
    "pairwise_acc": {
-    "value": 0.8052,
+    "value": 0.7936,
     "threshold": ">=0.75",
     "ok": true
    },
