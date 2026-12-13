@@ -1,183 +1,199 @@
 {
   "name": "f1_2026_raw_telemetry",
-  "built_at": "2026-11-25T02:50:29.948690+00:00",
+  "built_at": "2026-12-13T12:48:07.350470+00:00",
   "source": "https://github.com/TracingInsights/2026",
   "license": "Apache-2.0",
   "structure": "tar.gz 内为 <Race>/Race/<DRV>/<lap>_tel.json（上游原文件，未裁剪）",
   "counts": {
-    "tracks": 21,
-    "files": 4518,
-    "raw_bytes": 660147451,
-    "tar_bytes": 271117512
+    "tracks": 23,
+    "files": 4957,
+    "raw_bytes": 720218462,
+    "tar_bytes": 296216099
   },
   "tracks": [
+    {
+      "track_id": "yas_marina",
+      "race": "Abu Dhabi Grand Prix",
+      "files": 215,
+      "raw_bytes": 29667084,
+      "tar_bytes": 12380980,
+      "sha256": "e2024ab67a935fd4b623057d0c8f93e261b4797c56ea06bb2df409fc28a05e24"
+    },
     {
       "track_id": "melbourne",
       "race": "Australian Grand Prix",
       "files": 204,
-      "raw_bytes": 26337960,
-      "tar_bytes": 11035541,
-      "sha256": "8ee6984aa8107bd3e4633e69fda6750e89d11ca5b75be31c3a99ac3cfbd324c0"
+      "raw_bytes": 26339793,
+      "tar_bytes": 11036307,
+      "sha256": "3c325556e977b2ae6dd089f83ced9e961daebe556dee420ce782fbcfe3789cf7"
     },
     {
       "track_id": "spielberg",
       "race": "Austrian Grand Prix",
       "files": 210,
-      "raw_bytes": 23302448,
-      "tar_bytes": 9771606,
-      "sha256": "d0db0f34cb357df7ace13146db4a346427fbf44d3593a03caec003a1e1aadec4"
+      "raw_bytes": 23305017,
+      "tar_bytes": 9772563,
+      "sha256": "badbc94d8132295643db89be63c4efcf97402a82d3238de4ebf7ac7fdbf9083a"
     },
     {
       "track_id": "baku",
       "race": "Azerbaijan Grand Prix",
       "files": 222,
-      "raw_bytes": 36550344,
-      "tar_bytes": 15137412,
-      "sha256": "f09ac65a894328c5c851ed299af6700073ec10df3cca7f16109f179fdcd3faa7"
+      "raw_bytes": 36552532,
+      "tar_bytes": 15138374,
+      "sha256": "487cb576727f1c8cd52df4d81d99f3e98ba0bbcca58b109aa39a0b114d88a4aa"
     },
     {
       "track_id": "sakhir",
       "race": "Bahrain Grand Prix",
       "files": 222,
       "raw_bytes": 44089143,
-      "tar_bytes": 18011997,
-      "sha256": "c5348e2dbcd3efd88ccc9314d6ea2636d880fed484c401173f8f9780cfc269df"
+      "tar_bytes": 18012135,
+      "sha256": "65e23dfcc8174b6cbdc0f9dc830b898b4cef33782dd8d14f62d99f9f575288b2"
     },
     {
       "track_id": "barcelona",
       "race": "Barcelona Grand Prix",
       "files": 219,
-      "raw_bytes": 28253239,
-      "tar_bytes": 12089878,
-      "sha256": "0cacd357c095be0e83fbf31038f447e7e4a151395e80aac160f6b324c10e972e"
+      "raw_bytes": 28255358,
+      "tar_bytes": 12090641,
+      "sha256": "9e8c7528cd83dbb2d23a2530bcf766c8b5a08b0c98a9664f320650a1d44c241d"
     },
     {
       "track_id": "spa",
       "race": "Belgian Grand Prix",
       "files": 215,
-      "raw_bytes": 40963327,
-      "tar_bytes": 17129275,
-      "sha256": "2fd5055acb4b8a9f7335857e7b973f50a749b50c52164121922e9097f58c5bd7"
+      "raw_bytes": 40965511,
+      "tar_bytes": 17130158,
+      "sha256": "f85fca302699845ccec845c1d90b606541b212b31ecb6fe74c076b17c3badfc8"
     },
     {
       "track_id": "silverstone",
       "race": "British Grand Prix",
       "files": 224,
-      "raw_bytes": 32322603,
-      "tar_bytes": 13512446,
-      "sha256": "6c2d23cc9563ad267c7a376be3bfcd1b13ddcb1ed756280c05384b5dd39b33ac"
+      "raw_bytes": 32324906,
+      "tar_bytes": 13513509,
+      "sha256": "1238c86e33fc9d07231d328568259e6209192741422ec856184234f97d1d4bf6"
     },
     {
       "track_id": "montreal",
       "race": "Canadian Grand Prix",
       "files": 214,
-      "raw_bytes": 25954477,
-      "tar_bytes": 10880401,
-      "sha256": "4e300ca053332c69abbee8aef0053d6e1c3bd546b9c597184433f44ef28f5afc"
+      "raw_bytes": 25956445,
+      "tar_bytes": 10881157,
+      "sha256": "be24624d3dbc78c39e37bbf61db19da541eb2b842b2acd4098917d5acda41cf5"
     },
     {
       "track_id": "shanghai",
       "race": "Chinese Grand Prix",
       "files": 184,
-      "raw_bytes": 26850525,
-      "tar_bytes": 10833933,
-      "sha256": "6679bdb54ff8bb47ecef53d6af9f9093bba5cde697bab800b882e339cc9017a9"
+      "raw_bytes": 26852577,
+      "tar_bytes": 10834798,
+      "sha256": "ef862641c5b6f86a30feab5c163787941d6840abe06a3599412dff8cf419288a"
     },
     {
       "track_id": "zandvoort",
       "race": "Dutch Grand Prix",
       "files": 207,
-      "raw_bytes": 32352275,
-      "tar_bytes": 12757778,
-      "sha256": "853b7cc2a583237493ffe2b64bd98e5eceeff50e0dffa98dfc8581f52400ae15"
+      "raw_bytes": 32354115,
+      "tar_bytes": 12758409,
+      "sha256": "741ac3eb49f5574b0ffaf588765f46531c7f4e6fe52bc55d0063ccc0882ccf19"
     },
     {
       "track_id": "hungaroring",
       "race": "Hungarian Grand Prix",
       "files": 224,
-      "raw_bytes": 28598762,
-      "tar_bytes": 11750774,
-      "sha256": "e7665e7cfdea2b18fd3aeca50ad4384b0ea2040d927d77fc0110b9c9a918e024"
+      "raw_bytes": 28601728,
+      "tar_bytes": 11752080,
+      "sha256": "aa35a9c6814d8848443b75317f9107191b4a8e5a7a0955b16341da989a9ea0a0"
     },
     {
       "track_id": "monza",
       "race": "Italian Grand Prix",
       "files": 216,
-      "raw_bytes": 36978009,
-      "tar_bytes": 14536515,
-      "sha256": "a9280e111a1d054765bf736b463d35890f4362c16a5f7ecf17858ea6d7099b80"
+      "raw_bytes": 36979511,
+      "tar_bytes": 14537108,
+      "sha256": "0b40bd4e0aa9f4644393cb5a649207a1c5849f44e3f2336154fb85c765ac2cec"
     },
     {
       "track_id": "suzuka",
       "race": "Japanese Grand Prix",
       "files": 224,
-      "raw_bytes": 31088851,
-      "tar_bytes": 12770272,
-      "sha256": "461843f1e21025a0a747491bfcc7ecf54d947356d9da31c97087b42fccbf9a52"
+      "raw_bytes": 31090584,
+      "tar_bytes": 12770874,
+      "sha256": "e83e817038294333492bd4a3f4da702a6453ce9cd5d84400d8824617611ccdc1"
     },
     {
       "track_id": "las_vegas",
       "race": "Las Vegas Grand Prix",
       "files": 215,
-      "raw_bytes": 31285645,
-      "tar_bytes": 12849663,
-      "sha256": "c270b868aab5fdfbe0d3e58e398bc20c4a1e670434cbebe1f82df7e674b9846d"
+      "raw_bytes": 31287736,
+      "tar_bytes": 12850534,
+      "sha256": "217a0508eed9b1816043233f97e17d7a5403e84bb751beed08f38717023937dd"
     },
     {
       "track_id": "mexico_city",
       "race": "Mexico City Grand Prix",
       "files": 215,
-      "raw_bytes": 31375868,
-      "tar_bytes": 12081884,
-      "sha256": "a942eb5d23dc5d6aa9e0c33a219a198e49d6d23ff1951bc84eec9c395e1a23a9"
+      "raw_bytes": 31377588,
+      "tar_bytes": 12082515,
+      "sha256": "922483ae6a539ec539ac651f1fefdff47a7c1e722b529789ad8d8c1dd08b4cd8"
     },
     {
       "track_id": "miami",
       "race": "Miami Grand Prix",
       "files": 208,
-      "raw_bytes": 35600463,
-      "tar_bytes": 14695847,
-      "sha256": "a867b71ceb92c170042bfe47da7b7766f49695659e97105b2207880e6b12e907"
+      "raw_bytes": 35602459,
+      "tar_bytes": 14696830,
+      "sha256": "7ebe0dcb9f861ee8ebc4185c5df6b5801bde9bef05fadba7c5f2dde61ade0845"
     },
     {
       "track_id": "monaco",
       "race": "Monaco Grand Prix",
       "files": 215,
-      "raw_bytes": 17390450,
-      "tar_bytes": 6603955,
-      "sha256": "5f8888199d17029ed1fc17b92666fbf64b7ff44db76bf4229a238b7c0eb0d992"
+      "raw_bytes": 17392025,
+      "tar_bytes": 6604830,
+      "sha256": "311a8a9df4e9d0a8b56cba8e53777d42e03d5248ca4f4d74cad6b5bf06ca8e5a"
+    },
+    {
+      "track_id": "lusail",
+      "race": "Qatar Grand Prix",
+      "files": 224,
+      "raw_bytes": 30362961,
+      "tar_bytes": 12700506,
+      "sha256": "f0dc7ccdf475e03f7756dfa6767790915be974dd89f59cb00d4601eb3e72b7ef"
     },
     {
       "track_id": "singapore",
       "race": "Singapore Grand Prix",
       "files": 222,
-      "raw_bytes": 34330021,
-      "tar_bytes": 14244159,
-      "sha256": "d6c345e1152350136cbb9a98b6d06d73d11809ff7dff8811b66d643c36b016cd"
+      "raw_bytes": 34332412,
+      "tar_bytes": 14245042,
+      "sha256": "209886571235ed876a7dba4121a61babe93c886392663de7ccaa91357e5e1611"
     },
     {
       "track_id": "madrid",
       "race": "Spanish Grand Prix",
       "files": 220,
       "raw_bytes": 33539485,
-      "tar_bytes": 13927320,
-      "sha256": "31b43dbe7cc12df1b9552cfd926c367e5bfccc649af989a2cad6ec9086abe5c8"
+      "tar_bytes": 13927605,
+      "sha256": "e6dfcb9897fa0df0140a6dff1603cb89321c71aecfd96128f28077ac15a427cc"
     },
     {
       "track_id": "sao_paulo",
       "race": "São Paulo Grand Prix",
       "files": 214,
-      "raw_bytes": 28628296,
-      "tar_bytes": 12042384,
-      "sha256": "42bdd8fec7df3d6ef1133bfbec3291a918211a352165ad32352b5e1c49cd95f7"
+      "raw_bytes": 28632282,
+      "tar_bytes": 12043897,
+      "sha256": "219f6dc9848b75c488bbe313ff71f1d46a01733d627acd08adea5ad80bf3d0df"
     },
     {
       "track_id": "austin",
       "race": "United States Grand Prix",
       "files": 224,
-      "raw_bytes": 34355260,
-      "tar_bytes": 14454472,
-      "sha256": "2996204f7db08d36eced7a897d8bc31ab526accc73017f26f41a97a3206f4d8d"
+      "raw_bytes": 34357210,
+      "tar_bytes": 14455247,
+      "sha256": "462def3be8e62f03d82f7ecaa50c50ee674826e8a0dabc57e3f74430ffad8d7d"
     }
   ],
   "unknown_races": []

@@ -66,6 +66,7 @@ RACE_ALIASES: dict[str, str] = {
     "Barcelona Grand Prix": "barcelona",
     "São Paulo Grand Prix": "sao_paulo",
     "São Paulo Grand Prix": "sao_paulo",
+    "São Paulo Grand Prix": "sao_paulo",
 }
 
 
