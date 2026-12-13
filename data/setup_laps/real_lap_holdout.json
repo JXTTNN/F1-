@@ -1,32 +1,32 @@
 {
   "schema": "f1opt-real-lap-holdout/1",
-  "created": "2026-12-13T15:42:06",
+  "created": "2026-12-13T12:20:26",
   "source": "f1laps_setups.jsonl",
-  "objective": "rank",
-  "ridge_lambda": 300.0,
-  "n_samples": 1837,
+  "objective": "ridge",
+  "ridge_lambda": 300000.0,
+  "n_samples": 1872,
   "n_tracks": 24,
   "dropped": {
-    "version_incompatible:2024": 891
+    "version_incompatible:2024": 897
   },
   "cv": {
-    "n": 1837,
-    "pairs": 3881,
-    "acc": 0.6256,
-    "sim_acc": 0.478,
+    "n": 1872,
+    "pairs": 4029,
+    "acc": 0.5978,
+    "sim_acc": 0.4769,
     "ci95": [
-      0.6103,
-      0.6407
+      0.5826,
+      0.6128
     ],
     "significant": true
   },
   "leave_one_track_out": {
     "pooled": {
-      "pairs": 3881,
-      "acc": 0.6165,
+      "pairs": 4029,
+      "acc": 0.5948,
       "ci95": [
-        0.6011,
-        0.6316
+        0.5796,
+        0.6099
       ],
       "significant": true,
       "tracks_above_55": 19,
@@ -34,266 +34,266 @@
     },
     "per_track": {
       "austin": {
-        "n": 80,
-        "pairs": 199,
-        "acc": 0.6834,
-        "sim_acc": 0.4523,
+        "n": 81,
+        "pairs": 200,
+        "acc": 0.625,
+        "sim_acc": 0.415,
         "ci95": [
-          0.6158,
-          0.744
+          0.5561,
+          0.6891
         ],
         "significant": true
       },
       "baku": {
-        "n": 73,
-        "pairs": 153,
-        "acc": 0.6667,
-        "sim_acc": 0.4183,
+        "n": 75,
+        "pairs": 164,
+        "acc": 0.6616,
+        "sim_acc": 0.4238,
         "ci95": [
-          0.5887,
-          0.7365
+          0.5862,
+          0.7296
         ],
         "significant": true
       },
       "barcelona": {
-        "n": 84,
-        "pairs": 155,
-        "acc": 0.6484,
-        "sim_acc": 0.5516,
+        "n": 86,
+        "pairs": 164,
+        "acc": 0.6524,
+        "sim_acc": 0.4817,
         "ci95": [
-          0.5705,
-          0.7191
+          0.5768,
+          0.7211
         ],
         "significant": true
       },
       "hungaroring": {
-        "n": 82,
-        "pairs": 167,
-        "acc": 0.6138,
-        "sim_acc": 0.5958,
+        "n": 83,
+        "pairs": 170,
+        "acc": 0.5029,
+        "sim_acc": 0.5853,
         "ci95": [
-          0.5382,
-          0.6843
+          0.4285,
+          0.5772
         ],
-        "significant": true
+        "significant": false
       },
       "jeddah": {
         "n": 56,
         "pairs": 111,
-        "acc": 0.6261,
-        "sim_acc": 0.455,
+        "acc": 0.5811,
+        "sim_acc": 0.5,
         "ci95": [
-          0.5333,
-          0.7105
+          0.4881,
+          0.6686
         ],
-        "significant": true
+        "significant": false
       },
       "las_vegas": {
         "n": 76,
         "pairs": 213,
-        "acc": 0.7066,
-        "sim_acc": 0.4343,
+        "acc": 0.6315,
+        "sim_acc": 0.439,
         "ci95": [
-          0.6422,
-          0.7636
+          0.5649,
+          0.6934
         ],
         "significant": true
       },
       "lusail": {
         "n": 52,
         "pairs": 96,
-        "acc": 0.7448,
-        "sim_acc": 0.6927,
+        "acc": 0.6927,
+        "sim_acc": 0.6615,
         "ci95": [
-          0.6493,
-          0.8214
+          0.5945,
+          0.7761
         ],
         "significant": true
       },
       "madrid": {
-        "n": 40,
-        "pairs": 47,
-        "acc": 0.4681,
-        "sim_acc": 0.617,
+        "n": 42,
+        "pairs": 52,
+        "acc": 0.5673,
+        "sim_acc": 0.4712,
         "ci95": [
-          0.3333,
-          0.6077
+          0.4326,
+          0.6927
         ],
         "significant": false
       },
       "melbourne": {
-        "n": 86,
-        "pairs": 242,
-        "acc": 0.6632,
-        "sim_acc": 0.436,
+        "n": 90,
+        "pairs": 266,
+        "acc": 0.5583,
+        "sim_acc": 0.4793,
         "ci95": [
-          0.6015,
-          0.7198
-        ],
-        "significant": true
-      },
-      "mexico_city": {
-        "n": 72,
-        "pairs": 142,
-        "acc": 0.5634,
-        "sim_acc": 0.4366,
-        "ci95": [
-          0.4812,
-          0.6422
+          0.4982,
+          0.6167
         ],
         "significant": false
+      },
+      "mexico_city": {
+        "n": 73,
+        "pairs": 143,
+        "acc": 0.6014,
+        "sim_acc": 0.4336,
+        "ci95": [
+          0.5195,
+          0.678
+        ],
+        "significant": true
       },
       "miami": {
         "n": 84,
         "pairs": 160,
-        "acc": 0.625,
-        "sim_acc": 0.45,
+        "acc": 0.5875,
+        "sim_acc": 0.4562,
         "ci95": [
-          0.5479,
-          0.6963
+          0.51,
+          0.6609
         ],
         "significant": true
       },
       "monaco": {
-        "n": 83,
-        "pairs": 158,
-        "acc": 0.5854,
-        "sim_acc": 0.5348,
+        "n": 84,
+        "pairs": 167,
+        "acc": 0.6317,
+        "sim_acc": 0.518,
         "ci95": [
-          0.5075,
-          0.6593
+          0.5564,
+          0.7012
         ],
         "significant": true
       },
       "montreal": {
-        "n": 88,
-        "pairs": 199,
-        "acc": 0.5352,
-        "sim_acc": 0.4045,
+        "n": 89,
+        "pairs": 200,
+        "acc": 0.5375,
+        "sim_acc": 0.4375,
         "ci95": [
-          0.4659,
-          0.6032
+          0.4683,
+          0.6052
         ],
         "significant": false
       },
       "monza": {
-        "n": 86,
-        "pairs": 149,
-        "acc": 0.6846,
-        "sim_acc": 0.5369,
+        "n": 90,
+        "pairs": 167,
+        "acc": 0.6467,
+        "sim_acc": 0.485,
         "ci95": [
-          0.6061,
-          0.7537
+          0.5717,
+          0.7152
         ],
         "significant": true
       },
       "sakhir": {
         "n": 60,
         "pairs": 102,
-        "acc": 0.5098,
-        "sim_acc": 0.5343,
+        "acc": 0.6373,
+        "sim_acc": 0.5196,
         "ci95": [
-          0.4142,
-          0.6047
+          0.5405,
+          0.724
         ],
-        "significant": false
+        "significant": true
       },
       "sao_paulo": {
-        "n": 77,
-        "pairs": 169,
-        "acc": 0.6982,
-        "sim_acc": 0.3964,
+        "n": 79,
+        "pairs": 175,
+        "acc": 0.64,
+        "sim_acc": 0.4286,
         "ci95": [
-          0.6252,
-          0.7624
+          0.5666,
+          0.7074
         ],
         "significant": true
       },
       "shanghai": {
-        "n": 85,
-        "pairs": 186,
-        "acc": 0.6048,
-        "sim_acc": 0.6048,
+        "n": 86,
+        "pairs": 191,
+        "acc": 0.4948,
+        "sim_acc": 0.6099,
         "ci95": [
-          0.5331,
-          0.6723
-        ],
-        "significant": true
-      },
-      "silverstone": {
-        "n": 84,
-        "pairs": 202,
-        "acc": 0.5891,
-        "sim_acc": 0.396,
-        "ci95": [
-          0.5202,
-          0.6547
-        ],
-        "significant": true
-      },
-      "singapore": {
-        "n": 88,
-        "pairs": 164,
-        "acc": 0.5091,
-        "sim_acc": 0.4848,
-        "ci95": [
-          0.4333,
-          0.5846
+          0.4247,
+          0.5651
         ],
         "significant": false
       },
-      "spa": {
-        "n": 87,
-        "pairs": 162,
-        "acc": 0.5525,
-        "sim_acc": 0.5031,
+      "silverstone": {
+        "n": 86,
+        "pairs": 213,
+        "acc": 0.5493,
+        "sim_acc": 0.4038,
         "ci95": [
-          0.4756,
-          0.6269
+          0.4822,
+          0.6147
+        ],
+        "significant": false
+      },
+      "singapore": {
+        "n": 91,
+        "pairs": 175,
+        "acc": 0.58,
+        "sim_acc": 0.4829,
+        "ci95": [
+          0.5059,
+          0.6506
+        ],
+        "significant": true
+      },
+      "spa": {
+        "n": 88,
+        "pairs": 166,
+        "acc": 0.5452,
+        "sim_acc": 0.5151,
+        "ci95": [
+          0.4693,
+          0.6191
         ],
         "significant": false
       },
       "spielberg": {
-        "n": 85,
-        "pairs": 175,
-        "acc": 0.5086,
-        "sim_acc": 0.4457,
+        "n": 87,
+        "pairs": 184,
+        "acc": 0.5951,
+        "sim_acc": 0.4592,
         "ci95": [
-          0.4351,
-          0.5817
+          0.5229,
+          0.6634
         ],
-        "significant": false
+        "significant": true
       },
       "suzuka": {
-        "n": 83,
-        "pairs": 223,
-        "acc": 0.6525,
-        "sim_acc": 0.4283,
+        "n": 84,
+        "pairs": 227,
+        "acc": 0.6145,
+        "sim_acc": 0.4515,
         "ci95": [
-          0.5879,
-          0.7119
+          0.5498,
+          0.6754
         ],
         "significant": true
       },
       "yas_marina": {
-        "n": 59,
-        "pairs": 113,
-        "acc": 0.6106,
-        "sim_acc": 0.5221,
+        "n": 61,
+        "pairs": 124,
+        "acc": 0.5645,
+        "sim_acc": 0.5242,
         "ci95": [
-          0.5185,
-          0.6955
+          0.4766,
+          0.6485
         ],
-        "significant": true
+        "significant": false
       },
       "zandvoort": {
-        "n": 87,
-        "pairs": 194,
-        "acc": 0.6108,
-        "sim_acc": 0.4407,
+        "n": 89,
+        "pairs": 199,
+        "acc": 0.6357,
+        "sim_acc": 0.4196,
         "ci95": [
-          0.5407,
-          0.6766
+          0.5668,
+          0.6994
         ],
         "significant": true
       }
@@ -302,53 +302,53 @@
   "transfer": [
     {
       "tag": "2025 干 → 2026 干",
-      "train": 480,
-      "n": 573,
-      "pairs": 871,
-      "acc": 0.4937,
-      "sim_acc": 0.5023,
+      "train": 490,
+      "n": 589,
+      "pairs": 917,
+      "acc": 0.5469,
+      "sim_acc": 0.5076,
       "ci95": [
-        0.4606,
-        0.5268
+        0.5145,
+        0.5788
       ],
-      "significant": false
+      "significant": true
     },
     {
       "tag": "2026 干 → 2025 干",
-      "train": 573,
-      "n": 480,
-      "pairs": 498,
-      "acc": 0.5141,
-      "sim_acc": 0.493,
+      "train": 589,
+      "n": 490,
+      "pairs": 515,
+      "acc": 0.5155,
+      "sim_acc": 0.5,
       "ci95": [
-        0.4702,
-        0.5577
+        0.4724,
+        0.5584
       ],
       "significant": false
     },
     {
       "tag": "2025 干 → 2025 湿",
-      "train": 480,
+      "train": 490,
       "n": 411,
       "pairs": 488,
-      "acc": 0.5379,
-      "sim_acc": 0.498,
+      "acc": 0.5584,
+      "sim_acc": 0.4887,
       "ci95": [
-        0.4936,
-        0.5817
+        0.5141,
+        0.6018
       ],
-      "significant": false
+      "significant": true
     },
     {
       "tag": "2026 干 → 2026 湿",
-      "train": 573,
-      "n": 373,
-      "pairs": 317,
-      "acc": 0.5205,
-      "sim_acc": 0.4543,
+      "train": 589,
+      "n": 382,
+      "pairs": 335,
+      "acc": 0.5507,
+      "sim_acc": 0.4791,
       "ci95": [
-        0.4656,
-        0.5749
+        0.4972,
+        0.6031
       ],
       "significant": false
     }
