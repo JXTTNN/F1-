@@ -1,10 +1,10 @@
 workflow : Full CI
 job      : full-test
-sha      : e98daca1ff33a1b552dd938bd739f0b880f56c9d
+sha      : 2182cb36528df9e685f12399ace772609869b5be
 ref      : main
 event    : push
-run      : https://github.com/JXTTNN/F1-/actions/runs/46127273995
-time     : 2026-11-28T08:52:30Z
+run      : https://github.com/JXTTNN/F1-/actions/runs/49108413716
+time     : 2026-12-13T12:23:46Z
 steps    : install=success pytest=success
 
 ================ .ci/pytest.log ================
@@ -12,28 +12,28 @@ steps    : install=success pytest=success
 ---- 断言摘要 ----
 ---- 最慢用例 ----
 ============================= slowest 15 durations =============================
-4.16s call     tests/test_feedback_lifecycle.py::TestSuggestConsumesFeedback::test_next_round_only_sees_its_own_feedback
-2.48s teardown tests/deep_slice/test_slice_07_api.py::TestStatic::test_feedback_validation_status_422
-2.38s call     tests/deep_integration/test_concurrent.py::TestConcurrentApiRequests::test_concurrent_mixed_api_operations
-2.37s teardown tests/deep_slice/test_slice_07_api.py::TestStatic::test_track_detail_status_200_or_404
+4.15s call     tests/test_feedback_lifecycle.py::TestSuggestConsumesFeedback::test_next_round_only_sees_its_own_feedback
+2.48s call     tests/test_car_status.py::TestEndToEnd::test_simulated_lap_reaches_suggestion
+2.43s call     tests/deep_integration/test_e2e_business.py::TestImportSetup::test_import_without_telemetry_409
+2.42s call     tests/deep_integration/test_concurrent.py::TestConcurrentApiRequests::test_concurrent_mixed_api_operations
+2.38s call     tests/test_feedback_lifecycle.py::TestSuggestConsumesFeedback::test_disabled_keeps_accumulation_semantics
+2.35s call     tests/test_svg_markers.py::TestStaticCacheRevalidation::test_track_svg_served_with_no_cache
 2.35s call     tests/deep_slice/test_slice_02_telemetry_listener.py::TestSmoke::test_smoke_real_udp_short_packet_skipped
-2.29s call     tests/test_api_edge_cases.py::test_all_tracks_have_detail
-2.20s teardown tests/deep_slice/test_slice_07_api.py::TestBoundary::test_all_15_symptoms_accepted[lap_slow]
-2.19s call     tests/test_api_contract.py::TestRecordingTrainingExport::test_export_rejects_path_traversal
-2.18s call     tests/deep_integration/test_e2e_business.py::TestSubmitFeedback::test_submit_multiple_feedbacks_different_corners
-2.18s call     tests/deep_integration/test_concurrent.py::TestConcurrentApiRequests::test_concurrent_suggest_no_deadlock
-2.18s call     tests/test_api_contract.py::TestRecordingTrainingExport::test_export_unknown_session_404
-2.17s call     tests/test_api_contract.py::TestExperimentEndpointWorks::test_split_telemetry_makes_dx_diff_informative
-2.17s call     tests/test_car_status.py::TestSimulatorCoverage::test_simulator_emits_car_status
-2.16s call     tests/test_car_status.py::TestEndToEnd::test_simulated_lap_reaches_suggestion
-2.15s call     tests/test_api_contract.py::TestRecordingTrainingExport::test_export_produces_samples
+2.31s call     tests/test_car_status.py::TestSimulatorCoverage::test_simulator_emits_car_status
+2.28s teardown tests/deep_slice/test_slice_07_api.py::TestStatic::test_api_prefix_correct
+2.28s call     tests/test_cleanup.py::TestStartupCleanup::test_lifespan_startup_cleans_leftovers
+2.27s call     tests/deep_integration/test_e2e_business.py::TestSelectTrack::test_track_detail_with_corners
+2.27s call     tests/deep_integration/test_concurrent.py::TestConcurrentApiRequests::test_concurrent_suggest_no_deadlock
+2.24s teardown tests/test_ui_field_contract.py::TestSetupFieldsContract::test_every_field_has_non_empty_category
+2.23s call     tests/test_telemetry_surrogate.py::TestSuggestApiTelemetryOnly::test_suggest_without_feedback_and_without_telemetry_still_400
+2.22s call     tests/deep_integration/test_e2e_business.py::TestMultiRoundConvergence::test_increasing_strength_increases_delta_magnitude
 =========================== short test summary info ============================
 SKIPPED [1] tests/test_telemetry_importer.py:484: 未设置 F1OPT_REAL_DATA_DIR（或目录不存在）
 SKIPPED [1] tests/test_telemetry_importer.py:500: 未设置 F1OPT_REAL_DATA_DIR（或目录不存在）
 SKIPPED [1] tests/test_telemetry_importer.py:512: 未设置 F1OPT_REAL_DATA_DIR（或目录不存在）
-=========== 2253 passed, 3 skipped, 2 warnings in 401.48s (0:06:41) ============
+=========== 2253 passed, 3 skipped, 2 warnings in 404.88s (0:06:44) ============
 ---- 结果行 ----
-=========== 2253 passed, 3 skipped, 2 warnings in 401.48s (0:06:41) ============
+=========== 2253 passed, 3 skipped, 2 warnings in 404.88s (0:06:44) ============
 ---- 超时 / 崩溃痕迹 ----
 ---- 日志尾部 ----
 tests/test_ui_theme.py::TestThemeInventory::test_every_theme_has_a_chip PASSED [ 98%]
@@ -76,24 +76,24 @@ tests/test_real_lap_calibration.py::TestCorpusMetadata::test_every_row_has_year_
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 ============================= slowest 15 durations =============================
-4.16s call     tests/test_feedback_lifecycle.py::TestSuggestConsumesFeedback::test_next_round_only_sees_its_own_feedback
-2.48s teardown tests/deep_slice/test_slice_07_api.py::TestStatic::test_feedback_validation_status_422
-2.38s call     tests/deep_integration/test_concurrent.py::TestConcurrentApiRequests::test_concurrent_mixed_api_operations
-2.37s teardown tests/deep_slice/test_slice_07_api.py::TestStatic::test_track_detail_status_200_or_404
+4.15s call     tests/test_feedback_lifecycle.py::TestSuggestConsumesFeedback::test_next_round_only_sees_its_own_feedback
+2.48s call     tests/test_car_status.py::TestEndToEnd::test_simulated_lap_reaches_suggestion
+2.43s call     tests/deep_integration/test_e2e_business.py::TestImportSetup::test_import_without_telemetry_409
+2.42s call     tests/deep_integration/test_concurrent.py::TestConcurrentApiRequests::test_concurrent_mixed_api_operations
+2.38s call     tests/test_feedback_lifecycle.py::TestSuggestConsumesFeedback::test_disabled_keeps_accumulation_semantics
+2.35s call     tests/test_svg_markers.py::TestStaticCacheRevalidation::test_track_svg_served_with_no_cache
 2.35s call     tests/deep_slice/test_slice_02_telemetry_listener.py::TestSmoke::test_smoke_real_udp_short_packet_skipped
-2.29s call     tests/test_api_edge_cases.py::test_all_tracks_have_detail
-2.20s teardown tests/deep_slice/test_slice_07_api.py::TestBoundary::test_all_15_symptoms_accepted[lap_slow]
-2.19s call     tests/test_api_contract.py::TestRecordingTrainingExport::test_export_rejects_path_traversal
-2.18s call     tests/deep_integration/test_e2e_business.py::TestSubmitFeedback::test_submit_multiple_feedbacks_different_corners
-2.18s call     tests/deep_integration/test_concurrent.py::TestConcurrentApiRequests::test_concurrent_suggest_no_deadlock
-2.18s call     tests/test_api_contract.py::TestRecordingTrainingExport::test_export_unknown_session_404
-2.17s call     tests/test_api_contract.py::TestExperimentEndpointWorks::test_split_telemetry_makes_dx_diff_informative
-2.17s call     tests/test_car_status.py::TestSimulatorCoverage::test_simulator_emits_car_status
-2.16s call     tests/test_car_status.py::TestEndToEnd::test_simulated_lap_reaches_suggestion
-2.15s call     tests/test_api_contract.py::TestRecordingTrainingExport::test_export_produces_samples
+2.31s call     tests/test_car_status.py::TestSimulatorCoverage::test_simulator_emits_car_status
+2.28s teardown tests/deep_slice/test_slice_07_api.py::TestStatic::test_api_prefix_correct
+2.28s call     tests/test_cleanup.py::TestStartupCleanup::test_lifespan_startup_cleans_leftovers
+2.27s call     tests/deep_integration/test_e2e_business.py::TestSelectTrack::test_track_detail_with_corners
+2.27s call     tests/deep_integration/test_concurrent.py::TestConcurrentApiRequests::test_concurrent_suggest_no_deadlock
+2.24s teardown tests/test_ui_field_contract.py::TestSetupFieldsContract::test_every_field_has_non_empty_category
+2.23s call     tests/test_telemetry_surrogate.py::TestSuggestApiTelemetryOnly::test_suggest_without_feedback_and_without_telemetry_still_400
+2.22s call     tests/deep_integration/test_e2e_business.py::TestMultiRoundConvergence::test_increasing_strength_increases_delta_magnitude
 =========================== short test summary info ============================
 SKIPPED [1] tests/test_telemetry_importer.py:484: 未设置 F1OPT_REAL_DATA_DIR（或目录不存在）
 SKIPPED [1] tests/test_telemetry_importer.py:500: 未设置 F1OPT_REAL_DATA_DIR（或目录不存在）
 SKIPPED [1] tests/test_telemetry_importer.py:512: 未设置 F1OPT_REAL_DATA_DIR（或目录不存在）
-=========== 2253 passed, 3 skipped, 2 warnings in 401.48s (0:06:41) ============
+=========== 2253 passed, 3 skipped, 2 warnings in 404.88s (0:06:44) ============
 
