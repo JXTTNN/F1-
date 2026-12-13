@@ -7,6 +7,10 @@ name: F1 2026 Clean Training Set
 on:
   workflow_dispatch:
   push:
+    # 必须限定分支：paths 过滤对 **tag 推送不生效**，不写 branches 的话每次
+    # 发版打 tag 都会触发本工作流，然后在「提交训练集」那步因为
+    # push HEAD:main 落在已前进的 main 之外而失败（v1.6.23 实测两次）。
+    branches: [main]
     paths:
       - ".github/workflows/f1-2026-train.yml"
 

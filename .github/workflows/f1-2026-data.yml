@@ -5,6 +5,9 @@ name: F1 2026 Data Bundle
 on:
   workflow_dispatch:
   push:
+    # 同 f1-2026-train：paths 对 tag 推送不生效，必须限定分支，
+    # 否则每次发版都会空跑一次并在「提交数据」步骤失败。
+    branches: [main]
     paths:
       - ".github/workflows/f1-2026-data.yml"
 
