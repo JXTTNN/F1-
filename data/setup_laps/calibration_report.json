@@ -8,17 +8,17 @@
   },
   "summary": {
     "tracks_evaluated": 86,
-    "median_spearman_rho": 0.0654,
-    "median_pearson_r": 0.0667,
+    "median_spearman_rho": 0.0739,
+    "median_pearson_r": 0.0746,
     "median_spread_ratio": 0.33,
-    "monotonic_tracks": 50,
+    "monotonic_tracks": 51,
     "total_tracks": 86,
     "unknown_track_samples": 0,
     "no_prediction_samples": 0,
-    "total_samples": 2769
+    "total_samples": 2779
   },
   "verdict": [
-    "排序力不可用（中位 ρ=0.0654）：模型对真实调教的快慢没有区分力",
+    "排序力不可用（中位 ρ=0.0739）：模型对真实调教的快慢没有区分力",
     "量级低估约 3.0×：预测几乎不区分调教"
   ],
   "per_track": {
@@ -73,13 +73,13 @@
       "monotonic": true
     },
     "barcelona/tc_on": {
-      "n": 44,
-      "spearman_rho": -0.414,
-      "pearson_r": -0.2838,
-      "pred_spread_s": 0.338,
-      "real_spread_s": 0.701,
-      "spread_ratio": 0.48,
-      "median_gap_slow_minus_fast_s": -0.531,
+      "n": 45,
+      "spearman_rho": -0.397,
+      "pearson_r": -0.2371,
+      "pred_spread_s": 0.335,
+      "real_spread_s": 0.738,
+      "spread_ratio": 0.45,
+      "median_gap_slow_minus_fast_s": -0.58,
       "monotonic": false
     },
     "hungaroring/tc_off": {
@@ -93,12 +93,12 @@
       "monotonic": true
     },
     "hungaroring/tc_on": {
-      "n": 51,
-      "spearman_rho": -0.2655,
-      "pearson_r": -0.2602,
-      "pred_spread_s": 0.454,
-      "real_spread_s": 0.946,
-      "spread_ratio": 0.48,
+      "n": 53,
+      "spearman_rho": -0.2478,
+      "pearson_r": -0.2565,
+      "pred_spread_s": 0.446,
+      "real_spread_s": 0.953,
+      "spread_ratio": 0.47,
       "median_gap_slow_minus_fast_s": -1.364,
       "monotonic": false
     },
@@ -133,14 +133,14 @@
       "monotonic": true
     },
     "las_vegas/tc_on": {
-      "n": 52,
-      "spearman_rho": -0.0376,
-      "pearson_r": 0.0415,
-      "pred_spread_s": 0.336,
-      "real_spread_s": 1.041,
-      "spread_ratio": 0.32,
-      "median_gap_slow_minus_fast_s": -1.37,
-      "monotonic": false
+      "n": 53,
+      "spearman_rho": 0.0095,
+      "pearson_r": 0.0652,
+      "pred_spread_s": 0.344,
+      "real_spread_s": 1.036,
+      "spread_ratio": 0.33,
+      "median_gap_slow_minus_fast_s": 0.189,
+      "monotonic": true
     },
     "lusail/tc_off": {
       "n": 17,
@@ -183,13 +183,13 @@
       "monotonic": true
     },
     "melbourne/tc_off": {
-      "n": 20,
-      "spearman_rho": 0.0618,
-      "pearson_r": -0.0102,
-      "pred_spread_s": 0.362,
-      "real_spread_s": 0.601,
-      "spread_ratio": 0.6,
-      "median_gap_slow_minus_fast_s": 0.421,
+      "n": 22,
+      "spearman_rho": 0.2031,
+      "pearson_r": 0.1517,
+      "pred_spread_s": 0.365,
+      "real_spread_s": 0.687,
+      "spread_ratio": 0.53,
+      "median_gap_slow_minus_fast_s": 0.695,
       "monotonic": true
     },
     "melbourne/tc_on": {
@@ -353,13 +353,13 @@
       "monotonic": false
     },
     "shanghai/tc_on": {
-      "n": 45,
-      "spearman_rho": -0.2641,
-      "pearson_r": -0.4025,
-      "pred_spread_s": 0.373,
-      "real_spread_s": 1.058,
+      "n": 46,
+      "spearman_rho": -0.21,
+      "pearson_r": -0.3639,
+      "pred_spread_s": 0.374,
+      "real_spread_s": 1.063,
       "spread_ratio": 0.35,
-      "median_gap_slow_minus_fast_s": -1.634,
+      "median_gap_slow_minus_fast_s": -1.57,
       "monotonic": false
     },
     "silverstone/tc_off": {
